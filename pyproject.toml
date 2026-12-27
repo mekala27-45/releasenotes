@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "releasenotes"
+version = "0.1.0"
+description = "Release notes generator from commits and pull request titles"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[project.scripts]
+releasenotes = "releasenotes.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

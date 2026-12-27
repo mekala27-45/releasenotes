@@ -1,0 +1,14 @@
+a1b2c3d4
+Author: Ajay Mekala
+feat(api)!: require signed webhooks (#212)
+
+BREAKING CHANGE: unsigned webhook deliveries are rejected.
+Migration: set the signing secret and resend a test event.
+---
+b2c3d4e5
+Author: Priya Nair
+fix(auth): close session fixation hole, CVE-2026-12345 (#211)
+---
+c3d4e5f6
+Author: Sam Ortiz
+feat(export): add scheduled CSV exports (#210)
