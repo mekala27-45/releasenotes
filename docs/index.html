@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>releasenotes live demo</title>
+<style>
+:root{--ink:#1d1830;--muted:#5d5570;--card:#ffffff;--line:#e7e1f2;--violet:#6d28d9;--coral:#f0563a;--amber:#f5a623}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f7f4fc;line-height:1.55}
+.hero{background:linear-gradient(130deg,#2a1454 0%,#6d28d9 55%,#f0563a 115%);color:#fff;padding:3rem 1.25rem 4.5rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.45),transparent 65%);right:-120px;top:-160px}
+.wrap{max-width:960px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;opacity:.85;margin:0}
+h1{font-size:clamp(2rem,6vw,3.2rem);margin:.35rem 0 .5rem;line-height:1.1}
+.hero p.lead{max-width:640px;margin:0;font-size:1.08rem;opacity:.94}
+.bump{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.4rem}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:.35rem .9rem;font-weight:600}
+.pill.hot{background:var(--amber);color:#3a2400;border-color:transparent}
+main{max-width:960px;margin:-2.6rem auto 3rem;padding:0 1.25rem;position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;box-shadow:0 10px 30px rgba(42,20,84,.10)}
+.stat b{display:block;font-size:1.7rem;line-height:1.1}
+.stat span{color:var(--muted);font-size:.9rem}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem;margin-top:1.25rem;box-shadow:0 10px 30px rgba(42,20,84,.07)}
+h2{margin:0 0 .8rem;font-size:1.3rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:#f3effc;color:var(--ink);padding:.45rem 1.05rem;font-weight:600;transition:background .2s,color .2s}
+button:hover{background:#e9e1fb}
+button[aria-selected="true"]{background:var(--violet);color:#fff;border-color:var(--violet)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.summary{font-size:1.05rem;margin:0}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.group{border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;background:#fcfaff}
+.group h3{margin:0 0 .5rem;font-size:1rem;display:flex;justify-content:space-between;align-items:center}
+.badge{font-size:.75rem;font-weight:700;border-radius:999px;padding:.15rem .6rem;background:#efe9fd;color:var(--violet)}
+.badge.red{background:#fde8e3;color:#b23a22}
+.badge.green{background:#e2f5e9;color:#146c3c}
+.group ul{margin:0;padding-left:1.1rem}
+.group li{margin:.3rem 0}
+.group .ref{color:var(--muted);font-size:.88rem}
+.bar{height:8px;border-radius:99px;background:#efe9fd;margin:.55rem 0 .2rem;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--coral));width:0;transition:width 1s ease}
+.migration li{margin:.45rem 0}
+.people{display:flex;flex-wrap:wrap;gap:.5rem}
+.people span{background:#f3effc;border:1px solid var(--line);border-radius:999px;padding:.3rem .85rem;font-weight:600}
+.people span.new{background:#fff3d9;border-color:#f2d492}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.steps div{background:#fcfaff;border:1px solid var(--line);border-radius:14px;padding:1rem}
+.steps b{display:block;margin-bottom:.3rem}
+footer{text-align:center;color:var(--muted);padding:0 1.25rem 2.5rem}
+footer a{color:var(--violet);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Release notes generator</p>
+    <h1>releasenotes</h1>
+    <p class="lead">Commits and pull request titles in, grouped release notes out. Breaking changes, security fixes, migration notes, and a version suggestion that follows the rules, written for users, developers, and operators.</p>
+    <div class="bump" aria-label="Suggested version">
+      <span class="pill">ledgerline 1.4.2</span>
+      <span aria-hidden="true">&#8594;</span>
+      <span class="pill hot">2.0.0 major bump</span>
+      <span>1 breaking change requires a major bump</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><b>11</b><span>changes grouped</span></div>
+    <div class="stat"><b>1</b><span>breaking change</span></div>
+    <div class="stat"><b>1</b><span>security fix</span></div>
+    <div class="stat"><b>3</b><span>contributors, 1 new</span></div>
+    <div class="stat"><b>1</b><span>duplicate excluded</span></div>
+  </div>
+
+  <section class="card">
+    <h2>One release, three audiences</h2>
+    <div class="tabs" role="tablist" aria-label="Audience summaries">
+      <button role="tab" id="tab-user" aria-selected="true" data-audience="user">For users</button>
+      <button role="tab" id="tab-developer" aria-selected="false" data-audience="developer">For developers</button>
+      <button role="tab" id="tab-operator" aria-selected="false" data-audience="operator">For operators</button>
+    </div>
+    <p class="summary" id="summary" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2>Grouped changes</h2>
+    <div class="groups" id="groups"></div>
+  </section>
+
+  <section class="card migration">
+    <h2>Migration notes</h2>
+    <ul>
+      <li><strong>Require signed webhooks:</strong> set the signing secret and resend a test event.</li>
+      <li><strong>Deprecate the v1 tokens endpoint:</strong> move callers to the v2 tokens endpoint.</li>
+    </ul>
+    <h2 style="margin-top:1.4rem">Contributors</h2>
+    <div class="people">
+      <span>Ajay Mekala</span><span>Priya Nair</span><span class="new">Sam Ortiz, first release</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><b>1. Read history</b>Git log text, commit JSON, CSV, or pull request titles.</div>
+      <div><b>2. Group and clean</b>Conventional types, labels, and security wording group each change. Duplicates and reverted work are excluded with reasons.</div>
+      <div><b>3. Pick the version</b>Breaking moves major, features move minor, fixes move patch. The reason is stated.</div>
+      <div><b>4. Write for readers</b>Markdown, changelog, HTML, and JSON with a summary per audience.</div>
+    </div>
+  </section>
+</main>
+<footer>Sample release shown. Source and docs: <a href="https://github.com/mekala27-45/releasenotes">github.com/mekala27-45/releasenotes</a></footer>
+<script>
+const summaries = {
+  user: "This release brings 1 breaking change, 1 security fix, 2 new features, 1 fix, 1 performance improvement, and 1 deprecation. Highlights: Require signed webhooks; Close session fixation hole, CVE-2026-12345; Add scheduled CSV exports.",
+  developer: "11 changes land in this release: 1 breaking change, 1 security fix, 2 new features, 1 fix, 1 performance improvement, 1 deprecation, 1 documentation update, 1 refactoring change, 1 test change, and 1 build change. Highlights: Require signed webhooks; Close session fixation hole, CVE-2026-12345; Add scheduled CSV exports. 2 migration notes below.",
+  operator: "Operationally this release carries 1 breaking change, 1 security fix, 1 deprecation, 1 performance improvement, 1 build change, and 1 fix. Highlights: Require signed webhooks; Close session fixation hole, CVE-2026-12345; Deprecate the v1 tokens endpoint. Apply the security fixes promptly. 2 migration notes below."
+};
+const groups = [
+  ["Breaking changes", "red", [["api: Require signed webhooks", "#212 by Ajay Mekala"]]],
+  ["Security", "red", [["auth: Close session fixation hole, CVE-2026-12345", "#211 by Priya Nair"]]],
+  ["Features", "green", [["export: Add scheduled CSV exports", "#210 by Sam Ortiz"], ["search: Saved filters for the reports page", "#209 by Ajay Mekala"]]],
+  ["Fixes", "", [["billing: Stop double charging on retry", "#208 by Priya Nair"]]],
+  ["Performance", "", [["queries: Cache dashboard aggregates", "#207 by Sam Ortiz"]]],
+  ["Deprecations", "", [["api: Deprecate the v1 tokens endpoint", "#206 by Ajay Mekala"]]],
+  ["Documentation", "", [["Document webhook signing", "#205 by Sam Ortiz"]]],
+  ["Refactoring, tests, build", "", [["core: Split the ledger writer", "#204"], ["api: Cover webhook signature failures", "#203"], ["Pin the release workflow actions", "#202"]]]
+];
+const summaryEl = document.getElementById("summary");
+function showAudience(name) {
+  summaryEl.textContent = summaries[name];
+  document.querySelectorAll("[data-audience]").forEach((btn) => {
+    btn.setAttribute("aria-selected", String(btn.dataset.audience === name));
+  });
+}
+document.querySelectorAll("[data-audience]").forEach((btn) => {
+  btn.addEventListener("click", () => showAudience(btn.dataset.audience));
+});
+showAudience("user");
+const total = 11;
+document.getElementById("groups").innerHTML = groups.map(([title, tone, items]) => {
+  const pct = Math.round(items.length / total * 100);
+  const lis = items.map(([text, ref]) => `<li>${text} <span class="ref">(${ref})</span></li>`).join("");
+  return `<div class="group"><h3>${title}<span class="badge ${tone}">${items.length}</span></h3><div class="bar"><i data-w="${pct}"></i></div><ul>${lis}</ul></div>`;
+}).join("");
+requestAnimationFrame(() => {
+  document.querySelectorAll(".bar i").forEach((bar) => { bar.style.width = bar.dataset.w + "%"; });
+});
+</script>
+</body>
+</html>
