@@ -79,7 +79,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 PYTHONPATH=src python -m releasenotes eval
 ```
 
-22 unit tests. Evaluation runs 19 labeled gates: exact group counts on
+27 unit tests. Evaluation runs 19 labeled gates: exact group counts on
 the sample release, duplicate exclusion, major bump, new contributor
 detection, migration notes, distinct audience summaries, four semver
 cases, revert cancellation, merge commit title recovery, both git log

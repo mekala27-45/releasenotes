@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 
-from .ingest import extract_pr
+from .ingest import PR_RE, extract_pr
 from .models import Refusal
 
 CONVENTIONAL = re.compile(
@@ -87,27 +87,28 @@ def classify(entry):
 
 
 def _norm(text):
-    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+    # Punctuation such as the breaking-change bang is part of the title.
+    return " ".join(text.casefold().split())
 
 
 def prepare(entries, config):
     """Classify, dedupe, cancel revert pairs, apply exclusions."""
-    for entry in entries:
-        classify(entry)
+    # Compare original subjects before classification strips PR markers.
     problems = []
     by_sha = {}
     for entry in entries:
         if entry.sha:
             prior = by_sha.get(entry.sha.lower())
-            if prior and _norm(prior.title) != _norm(entry.title):
+            if prior is not None and prior != entry.title:
                 problems.append(
                     f"sha {entry.sha} appears with two different titles")
-            by_sha[entry.sha.lower()] = entry
+            by_sha[entry.sha.lower()] = entry.title
     if problems:
         raise Refusal(problems)
 
     excluded, kept, seen = [], [], {}
     for entry in entries:
+        classify(entry)
         key = None
         if entry.pr is not None:
             key = ("pr", entry.pr)
@@ -127,8 +128,13 @@ def prepare(entries, config):
     remaining = []
     for entry in kept:
         if entry.reverts:
-            target = (by_sha_kept.get(entry.reverts.lower())
-                      or by_title.get(_norm(entry.reverts)))
+            # A quoted squash title still includes the original PR suffix.
+            match = PR_RE.search(entry.reverts)
+            if match:
+                target = seen.get(("pr", int(match.group(1))))
+            else:
+                target = (by_sha_kept.get(entry.reverts.lower())
+                          or by_title.get(_norm(entry.reverts)))
             if target is not None and target is not entry:
                 target.excluded = "reverted in this release"
                 entry.excluded = "reverts a change in this release"

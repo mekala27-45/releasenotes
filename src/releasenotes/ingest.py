@@ -134,16 +134,16 @@ def parse_input(text, fmt="auto"):
 
 
 def extract_pr(entry):
-    if entry.pr is not None:
-        return entry
     match = PR_RE.search(entry.title)
     if match:
-        entry.pr = int(match.group(1))
+        if entry.pr is None:
+            entry.pr = int(match.group(1))
         entry.title = PR_RE.sub("", entry.title).strip()
         return entry
     match = MERGE_RE.match(entry.title)
     if match:
-        entry.pr = int(match.group(1))
+        if entry.pr is None:
+            entry.pr = int(match.group(1))
         body_lines = [ln.strip() for ln in entry.body.splitlines() if ln.strip()]
         if body_lines:
             entry.title = body_lines[0]

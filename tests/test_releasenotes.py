@@ -119,6 +119,46 @@ class ReleaseTests(unittest.TestCase):
             [Entry(title='Revert "feat: older change"')], Config())
         self.assertEqual(release.entries[0].group, "fixes")
 
+    def test_sha_conflicts_checked_before_title_cleanup(self):
+        for other in ("feat!: rename endpoint (#8)", "feat: rename endpoint (#9)"):
+            with self.subTest(other=other), self.assertRaisesRegex(
+                    Refusal, "two different titles"):
+                build_release([Entry("feat: rename endpoint (#8)", sha="abc1234"),
+                               Entry(other, sha="ABC1234")], Config())
+
+    def test_title_dedup_keeps_breaking_markers_and_unicode(self):
+        entries = parse_input("feat: rename\nfeat!: rename\nfix: 保存\n"
+                              "fix: 取消\nfix:   保存\n")
+        release = build_release(entries, Config(current_version="1.2.3"))
+        self.assertEqual(release.version, "2.0.0")
+        self.assertEqual(release.stats["groups"],
+                         {"features": 1, "breaking": 1, "fixes": 2})
+        self.assertEqual(len(release.excluded), 1)
+
+    def test_revert_of_squash_commit_uses_quoted_pr(self):
+        entries = parse_input('abc2345 Revert "feat: ship (#42)"\n'
+                              'abc1234 feat: ship (#42)\nabc3456 fix: minor\n')
+        release = build_release(entries, Config(current_version="1.2.3"))
+        self.assertEqual(release.version, "1.2.4")
+        self.assertEqual([e.sha for e in release.entries], ["abc3456"])
+        self.assertEqual(len(release.excluded), 2)
+
+    def test_revert_does_not_cancel_another_pr_with_same_title(self):
+        entries = parse_input('feat: ship (#43)\nRevert "feat: ship (#42)"')
+        release = build_release(entries, Config())
+        self.assertEqual(release.stats["groups"], {"features": 1, "fixes": 1})
+
+    def test_explicit_pr_keeps_merge_title_and_squash_cleanup(self):
+        entries = parse_input(json.dumps([
+            {"title": "Merge pull request #34 from alice/fix", "pr": 34,
+             "body": "feat!: update api\n\nMigration: Rotate keys."},
+            {"title": "fix: minor (#45)", "pr": 45}]))
+        release = build_release(entries, Config(current_version="1.2.3"))
+        self.assertEqual(release.version, "2.0.0")
+        self.assertEqual(release.migration_notes, ["Update api: Rotate keys."])
+        self.assertEqual([(e.pr, e.title) for e in release.entries],
+                         [(34, "feat!: update api"), (45, "fix: minor")])
+
 
 class VersionTests(unittest.TestCase):
     def test_patch_for_fixes_only(self):
